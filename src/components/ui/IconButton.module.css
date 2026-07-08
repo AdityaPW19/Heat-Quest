@@ -3,7 +3,8 @@
   height: 40px;
   border-radius: var(--r-pill);
   background: var(--c-surface);
-  box-shadow: var(--shadow-sm);
+  border: 2.5px solid #a07850;
+  box-shadow: 0 4px 0 #6b4820;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -11,5 +12,6 @@
   transition: transform var(--dur-fast) var(--ease);
 }
 .iconBtn:active {
-  transform: scale(0.9);
+  transform: translateY(3px);
+  box-shadow: none;
 }

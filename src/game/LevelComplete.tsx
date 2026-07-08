@@ -11,6 +11,14 @@ import { Button } from "../components/ui/Button";
 import { CelebrationBurst } from "../components/ui/CelebrationBurst";
 import styles from "./LevelComplete.module.css";
 
+const stickerImgs = import.meta.glob<{ default: string }>(
+  "../assets/stickers/*.png",
+  { eager: true }
+);
+function getStickerImg(id: string): string | undefined {
+  return stickerImgs[`../assets/stickers/${id}.png`]?.default;
+}
+
 export function LevelComplete() {
   const lastId = useUiStore((s) => s.lastCompletedLevelId);
   const startLevel = useUiStore((s) => s.startLevel);
@@ -28,6 +36,7 @@ export function LevelComplete() {
 
   if (!level) return null;
   const sticker = stickers[level.stickerId];
+  const stickerImg = getStickerImg(sticker.id);
   const concept = concepts[level.conceptIds[0]];
   const mastery = conceptMastery[level.conceptIds[0]] ?? 0;
 
@@ -38,13 +47,12 @@ export function LevelComplete() {
       <CelebrationBurst count={18} />
       <p className={styles.discovered}>Discovery unlocked!</p>
 
-      <div
-        className={styles.sticker}
-        style={{ background: sticker.color }}
-      >
-        <span className={styles.stickerEmoji} aria-hidden>
-          {sticker.emoji}
-        </span>
+      <div className={styles.sticker}>
+        {stickerImg ? (
+          <img src={stickerImg} alt={sticker.name} className={styles.stickerImg} />
+        ) : (
+          <span className={styles.stickerEmoji} aria-hidden>{sticker.emoji}</span>
+        )}
       </div>
       <h2 className={styles.stickerName}>{sticker.name}</h2>
 

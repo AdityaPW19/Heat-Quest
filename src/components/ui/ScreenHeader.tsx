@@ -5,11 +5,12 @@ type Props = {
   title: string;
   onBack: () => void;
   right?: React.ReactNode;
+  light?: boolean;
 };
 
-export function ScreenHeader({ title, onBack, right }: Props) {
+export function ScreenHeader({ title, onBack, right, light }: Props) {
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${light ? styles.light : ""}`}>
       <IconButton label="Back" onClick={onBack}>
         <svg
           xmlns="http://www.w3.org/2000/svg"

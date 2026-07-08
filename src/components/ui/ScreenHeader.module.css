@@ -9,8 +9,7 @@
   font-weight: 800;
   flex: 1;
 }
-.right {
-  min-width: var(--touch);
-  display: flex;
-  justify-content: flex-end;
+.light .title {
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
