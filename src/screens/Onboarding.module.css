@@ -1,0 +1,57 @@
+.wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+}
+.pema {
+  font-size: 72px;
+  animation: hq-bob 2.4s ease-in-out infinite;
+}
+.title {
+  font-size: var(--fs-xl);
+  color: var(--c-heat-3);
+}
+.text {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--c-text-soft);
+  min-height: 1.4em;
+}
+.stage {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.spark {
+  font-size: 70px;
+  position: relative;
+  animation: hq-pulse 1s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px var(--c-heat-glow));
+}
+.hand {
+  position: absolute;
+  bottom: -18px;
+  right: -14px;
+  font-size: 40px;
+  animation: hq-bob 1s ease-in-out infinite;
+}
+.celebrate {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+.big {
+  font-size: 80px;
+  animation: hq-pop-in var(--dur-med) var(--ease);
+}

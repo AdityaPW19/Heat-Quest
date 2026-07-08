@@ -1,0 +1,47 @@
+.scene {
+  flex: 1;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, #dff2ff 0%, #cfeadd 60%, #bfe0c4 100%);
+  position: relative;
+  overflow: hidden;
+}
+.arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stage {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  font-size: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.55);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.stage:active {
+  transform: translate(-50%, -50%) scale(0.9);
+}
+.wait {
+  opacity: 0.5;
+}
+.active {
+  animation: hq-glow 1.3s ease-in-out infinite, hq-bob 2s ease-in-out infinite;
+  box-shadow: 0 0 0 4px rgba(255, 179, 71, 0.6);
+}
+.done {
+  background: var(--c-success-soft);
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.4);
+}
+.finishBar {
+  position: absolute;
+  bottom: var(--sp-4);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}

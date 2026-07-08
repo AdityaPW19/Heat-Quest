@@ -1,0 +1,40 @@
+.layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--sp-6) + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: var(--z-toast);
+  padding: 0 var(--sp-4);
+}
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-5);
+  border-radius: var(--r-pill);
+  font-weight: 800;
+  font-size: var(--fs-md);
+  box-shadow: var(--shadow-md);
+  animation: hq-toast-in var(--dur-med) var(--ease);
+  max-width: 100%;
+  text-align: center;
+}
+.icon {
+  font-size: var(--fs-lg);
+}
+.success {
+  background: var(--c-success-soft);
+  color: #1f6d24;
+}
+.discovery {
+  background: linear-gradient(180deg, var(--c-heat-1), var(--c-gold));
+  color: #5a3a12;
+}
+.retry,
+.hint {
+  background: var(--c-hint-soft);
+  color: #4b3f8f;
+}

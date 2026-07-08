@@ -1,0 +1,97 @@
+.scene {
+  flex: 1;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, #efe4cf, #e2d3b6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-5) var(--sp-3);
+}
+.bottles {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  flex: 1;
+  max-width: 100px;
+}
+.bottle {
+  width: 74px;
+  height: 120px;
+  border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(180deg, #d9c9a8, #c9a878);
+  border: 3px solid rgba(120, 90, 40, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  position: relative;
+  overflow: hidden;
+}
+.picked {
+  box-shadow: 0 0 0 3px var(--c-heat-2);
+}
+.grain {
+  font-size: 30px;
+}
+.matName {
+  font-size: 12px;
+  font-weight: 900;
+}
+.seep {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 5px;
+  height: 14px;
+  background: var(--c-cool-2);
+  border-radius: var(--r-pill);
+  transform: translateX(-50%);
+  animation-name: hq-drip;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+@keyframes hq-drip {
+  0% {
+    transform: translate(-50%, -14px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, 30px);
+    opacity: 0;
+  }
+}
+.beaker {
+  width: 56px;
+  height: 62px;
+  border: 3px solid rgba(120, 140, 160, 0.5);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.4);
+}
+.collected {
+  width: 100%;
+  background: linear-gradient(180deg, #9ad4ee, #4aa8d8);
+  transition-property: height;
+  transition-timing-function: ease-out;
+}
+.controls {
+  min-height: var(--touch);
+  display: flex;
+  align-items: center;
+}

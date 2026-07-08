@@ -1,0 +1,75 @@
+.scene {
+  flex: 1;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, #fff3e0, #ffe4c9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-5) var(--sp-4);
+}
+.target {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  flex: 1;
+  justify-content: center;
+}
+.targetEmoji {
+  font-size: 96px;
+  animation: hq-bob 2.6s ease-in-out infinite;
+}
+.targetLabel {
+  font-size: var(--fs-lg);
+  font-weight: 900;
+}
+.tray {
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+.mat {
+  width: 96px;
+  min-height: 96px;
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.mat:active {
+  transform: scale(0.93);
+}
+.matEmoji {
+  font-size: 40px;
+}
+.matLabel {
+  font-size: var(--fs-sm);
+  font-weight: 800;
+}
+.wrong {
+  animation: hq-shake 0.4s ease;
+  box-shadow: 0 0 0 3px var(--c-hint);
+}
+@keyframes hq-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+.finishBar {
+  padding-top: var(--sp-4);
+}

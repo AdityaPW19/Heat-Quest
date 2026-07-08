@@ -1,0 +1,86 @@
+.scene {
+  flex: 1;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, #ffe9d0, #ffd7b0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-5) var(--sp-4);
+}
+.pan {
+  position: relative;
+  width: 200px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+.steam {
+  position: absolute;
+  top: 0;
+  font-size: 34px;
+  animation: hq-rise-fade 2s ease-out infinite;
+}
+.zone {
+  position: absolute;
+  font-size: 40px;
+  padding: var(--sp-2);
+  border-radius: 50%;
+  transition: all var(--dur-med);
+}
+.body {
+  bottom: 20px;
+}
+.soup {
+  top: 40px;
+}
+.air {
+  right: 10px;
+  top: 20px;
+}
+.activeZone {
+  box-shadow: 0 0 0 4px var(--c-heat-2);
+  animation: hq-pulse 1s ease-in-out infinite;
+}
+.solvedZone {
+  opacity: 0.85;
+  background: var(--c-success-soft);
+}
+.flame {
+  position: absolute;
+  bottom: -8px;
+  font-size: 30px;
+  animation: hq-pulse 0.7s ease-in-out infinite;
+}
+.options {
+  display: flex;
+  gap: var(--sp-3);
+  width: 100%;
+  justify-content: center;
+}
+.opt {
+  flex: 1;
+  max-width: 100px;
+  min-height: 88px;
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  font-weight: 800;
+  font-size: var(--fs-sm);
+}
+.opt:active {
+  transform: scale(0.93);
+}
+.optIcon {
+  font-size: 34px;
+}
+.finishBar {
+  padding-top: var(--sp-3);
+}

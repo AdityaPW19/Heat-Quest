@@ -1,0 +1,15 @@
+.iconBtn {
+  width: var(--touch);
+  height: var(--touch);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-lg);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.iconBtn:active {
+  transform: scale(0.9);
+}

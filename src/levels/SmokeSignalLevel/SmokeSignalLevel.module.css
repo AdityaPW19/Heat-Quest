@@ -1,0 +1,87 @@
+.room {
+  flex: 1;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, #f3ece0, #e5d8c4);
+  position: relative;
+  overflow: hidden;
+}
+.spot {
+  position: absolute;
+  border: 2px dashed rgba(138, 90, 59, 0.4);
+  background: rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-sm);
+}
+.spot:active {
+  background: rgba(255, 255, 255, 0.5);
+}
+.spotLabel {
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  color: var(--c-text-soft);
+}
+.ceiling {
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  height: 56px;
+}
+.wall {
+  top: 40%;
+  right: 8px;
+  width: 70px;
+  height: 90px;
+}
+.floor {
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  height: 50px;
+}
+.hasDetector .spotLabel {
+  opacity: 0.4;
+}
+.detector {
+  position: absolute;
+  font-size: 30px;
+}
+.beeping .detector {
+  animation: hq-pulse 0.5s ease-in-out infinite;
+}
+.incense {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 34px;
+}
+.smoke {
+  position: absolute;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  font-size: 22px;
+  z-index: 1;
+}
+.smoke span {
+  animation: hq-rise-fade 2.4s ease-out infinite;
+  opacity: 0;
+}
+.smoke span:nth-child(2) {
+  animation-delay: 0.8s;
+}
+.smoke span:nth-child(3) {
+  animation-delay: 1.6s;
+}
+.finishBar {
+  position: absolute;
+  bottom: var(--sp-4);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}

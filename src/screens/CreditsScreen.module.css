@@ -1,0 +1,31 @@
+.wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 var(--sp-5) calc(var(--sp-6) + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.safety {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: center;
+  background: var(--c-success-soft);
+  border-radius: var(--r-md);
+  padding: var(--sp-4);
+  font-weight: 700;
+}
+.icon {
+  font-size: 34px;
+  flex-shrink: 0;
+}
+.text {
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  color: var(--c-text);
+}

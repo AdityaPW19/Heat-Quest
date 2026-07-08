@@ -1,0 +1,20 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  background: var(--c-surface);
+  border-radius: var(--r-lg);
+  padding: var(--sp-3) var(--sp-4);
+  box-shadow: var(--shadow-sm);
+  margin: 0 var(--sp-4);
+}
+.face {
+  font-size: 30px;
+  flex-shrink: 0;
+  animation: hq-bob 2.4s ease-in-out infinite;
+}
+.text {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--c-text);
+}

@@ -1,0 +1,16 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+}
+.title {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  flex: 1;
+}
+.right {
+  min-width: var(--touch);
+  display: flex;
+  justify-content: flex-end;
+}

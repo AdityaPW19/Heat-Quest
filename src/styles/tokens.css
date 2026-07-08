@@ -1,0 +1,100 @@
+:root {
+  /* Heat palette */
+  --c-heat-1: #ffd166;
+  --c-heat-2: #ff9f45;
+  --c-heat-3: #ff6b5e;
+  --c-heat-glow: #ffb347;
+
+  /* Cool palette */
+  --c-cool-1: #7ec7e8;
+  --c-cool-2: #4aa8d8;
+  --c-cool-3: #2d6ea3;
+
+  /* Earth palette */
+  --c-sand: #e6d3a3;
+  --c-clay: #c98a5e;
+  --c-brown: #8a5a3b;
+
+  /* Plants */
+  --c-plant: #6cc070;
+  --c-plant-dark: #3f8f4a;
+
+  /* UI backgrounds */
+  --c-bg: #fff7ec;
+  --c-bg-sky: #eaf6fb;
+  --c-surface: #ffffff;
+  --c-surface-2: #fdf1dd;
+
+  /* Text */
+  --c-text: #3a3226;
+  --c-text-soft: #7a6f5f;
+  --c-text-invert: #ffffff;
+
+  /* Semantic */
+  --c-success: #4caf50;
+  --c-success-soft: #d7f2d9;
+  --c-gold: #ffcf40;
+  --c-hint: #8a7bd8;
+  --c-hint-soft: #e7e2fb;
+
+  /* Spacing */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  /* Radius */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+
+  /* Font sizes */
+  --fs-sm: 14px;
+  --fs-md: 17px;
+  --fs-lg: 22px;
+  --fs-xl: 30px;
+  --fs-xxl: 42px;
+
+  /* Touch targets */
+  --touch: 56px;
+  --touch-min: 48px;
+
+  /* Z-index */
+  --z-scene: 1;
+  --z-ui: 10;
+  --z-overlay: 100;
+  --z-toast: 200;
+
+  /* Animation */
+  --dur-fast: 160ms;
+  --dur-med: 320ms;
+  --dur-slow: 640ms;
+  --ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 6px rgba(120, 90, 40, 0.12);
+  --shadow-md: 0 8px 22px rgba(120, 90, 40, 0.18);
+  --shadow-lg: 0 16px 40px rgba(120, 90, 40, 0.22);
+}
+
+/* Large text accessibility option */
+:root[data-textsize="large"] {
+  --fs-sm: 17px;
+  --fs-md: 20px;
+  --fs-lg: 26px;
+  --fs-xl: 34px;
+  --fs-xxl: 46px;
+}
+
+/* High contrast option */
+:root[data-contrast="high"] {
+  --c-bg: #fffdf5;
+  --c-text: #201a10;
+  --c-text-soft: #4a4234;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.45);
+}

@@ -1,0 +1,57 @@
+.btn {
+  min-height: var(--touch);
+  padding: 0 var(--sp-5);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-lg);
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  letter-spacing: 0.4px;
+  /* Cartoon depth: solid bottom shadow drops down, no blur */
+  transition: transform var(--dur-fast) var(--ease),
+              box-shadow var(--dur-fast) var(--ease);
+}
+
+/* Press-down: shift the button down by the shadow height */
+.btn:active {
+  transform: translateY(4px);
+}
+
+.full {
+  width: 100%;
+}
+
+/* ── Primary (yellow) ──────────────────────────────────────────────── */
+.primary {
+  background: linear-gradient(180deg, #ffd966 0%, #f5b820 100%);
+  color: #3d2200;
+  border: 3px solid #3d2200;
+  box-shadow: 0 5px 0 #3d2200;
+}
+.primary:active {
+  box-shadow: 0 1px 0 #3d2200;
+}
+
+/* ── Secondary (cream) ─────────────────────────────────────────────── */
+.secondary {
+  background: #f5ede0;
+  color: #5a4030;
+  border: 3px solid #a07850;
+  box-shadow: 0 5px 0 #a07850;
+}
+.secondary:active {
+  box-shadow: 0 1px 0 #a07850;
+}
+
+/* ── Ghost (no border/shadow) ──────────────────────────────────────── */
+.ghost {
+  background: transparent;
+  color: var(--c-text-soft);
+  border: none;
+  box-shadow: none;
+}
+.ghost:active {
+  transform: scale(0.95);
+}

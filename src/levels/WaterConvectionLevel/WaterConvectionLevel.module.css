@@ -1,0 +1,106 @@
+.scene {
+  flex: 1;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, #eaf6fb, #d7edf9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-4);
+  position: relative;
+}
+.beaker {
+  position: relative;
+  width: 200px;
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.water {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  border: 5px solid rgba(120, 140, 160, 0.5);
+  border-top: none;
+  border-radius: 0 0 22px 22px;
+  background: linear-gradient(180deg, #bfe6f5, #7ec7e8);
+  overflow: hidden;
+}
+.centerArrow,
+.sideArrow {
+  position: absolute;
+  font-size: 30px;
+  opacity: 0.35;
+  transition: opacity var(--dur-med), transform var(--dur-med) var(--ease);
+}
+.centerArrow {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.leftArrow {
+  left: 12px;
+  top: 40%;
+}
+.rightArrow {
+  right: 12px;
+  top: 40%;
+}
+.active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.15);
+}
+.leftArrow.active,
+.rightArrow.active {
+  transform: scale(1.15);
+}
+.dye {
+  position: absolute;
+  width: 14px;
+  height: 40px;
+  border-radius: var(--r-pill);
+  background: rgba(123, 79, 216, 0.7);
+}
+.dyeUp {
+  left: 50%;
+  transform: translateX(-50%);
+  animation: hq-dye-up 1.6s ease-in-out infinite;
+}
+.dyeLeft {
+  left: 18px;
+  animation: hq-dye-down 1.6s ease-in-out infinite;
+}
+.dyeRight {
+  right: 18px;
+  animation: hq-dye-down 1.6s ease-in-out infinite;
+}
+@keyframes hq-dye-up {
+  0% {
+    bottom: 0;
+    opacity: 0.2;
+  }
+  100% {
+    bottom: 80%;
+    opacity: 0.8;
+  }
+}
+@keyframes hq-dye-down {
+  0% {
+    top: 0;
+    opacity: 0.8;
+  }
+  100% {
+    top: 80%;
+    opacity: 0.2;
+  }
+}
+.candle {
+  font-size: 30px;
+  margin-top: 2px;
+  animation: hq-pulse 0.7s ease-in-out infinite;
+}
+.finishBar {
+  position: absolute;
+  bottom: var(--sp-4);
+}

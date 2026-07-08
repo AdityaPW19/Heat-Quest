@@ -1,0 +1,100 @@
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 200;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: opacity 500ms ease;
+}
+
+.fadeOut {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Shared image base ─────────────────────────────────────────────── */
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ── Still book: Ken-Burns slow zoom-in ────────────────────────────── */
+@keyframes kenBurns {
+  from { transform: scale(1);    opacity: 0; }
+  5%   { opacity: 1; }
+  to   { transform: scale(1.14); opacity: 1; }
+}
+
+@keyframes bookFadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+.bookImg {
+  transform-origin: center center;
+}
+
+.bookVisible {
+  animation: kenBurns 2700ms ease-in forwards;
+}
+
+.bookHidden {
+  animation: bookFadeOut 300ms ease-out forwards;
+}
+
+/* ── GIF: cross-fade in ─────────────────────────────────────────────── */
+@keyframes gifFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes gifFadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+.gifImg {}
+
+.gifVisible {
+  animation: gifFadeIn 350ms ease-out forwards;
+}
+
+.gifHidden {
+  animation: gifFadeOut 350ms ease-in forwards;
+}
+
+/* ── Flash flare at the cut ─────────────────────────────────────────── */
+@keyframes flare {
+  0%   { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+.flare {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  animation: flare 400ms ease-out forwards;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── Skip hint ──────────────────────────────────────────────────────── */
+.skipHint {
+  position: absolute;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  right: 20px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  pointer-events: none;
+  z-index: 20;
+}

@@ -1,0 +1,109 @@
+.scene {
+  flex: 1;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, #fff6e6, #ffe9cf);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--sp-6);
+  padding: var(--sp-4);
+  position: relative;
+}
+.strip {
+  position: relative;
+  height: 150px;
+  display: flex;
+  align-items: center;
+}
+.metal {
+  position: relative;
+  height: 26px;
+  flex: 1;
+  margin-left: 46px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #d8dde3, #a9b2bd);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.6),
+    0 3px 6px rgba(0, 0, 0, 0.15);
+}
+.heatFill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 6px 0 0 6px;
+  background: linear-gradient(90deg, var(--c-heat-3), var(--c-heat-1));
+  transition: width 80ms linear;
+  box-shadow: 0 0 16px var(--c-heat-glow);
+}
+.pinWrap {
+  position: absolute;
+  bottom: 100%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  padding-bottom: 2px;
+}
+.pickable {
+  cursor: pointer;
+}
+.pickable:active {
+  transform: translateX(-50%) scale(0.92);
+}
+.predicted .pinLabel {
+  background: var(--c-heat-2);
+  color: #fff;
+}
+.wax {
+  width: 16px;
+  height: 8px;
+  border-radius: 3px;
+  background: #ffe9a8;
+  order: 3;
+  transition: opacity var(--dur-med);
+}
+.melted {
+  opacity: 0.2;
+}
+.pin {
+  font-size: 26px;
+  order: 2;
+  transition: transform var(--dur-med) var(--ease);
+}
+.fall {
+  animation: hq-fall 700ms ease-in forwards;
+}
+.pinLabel {
+  order: 1;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 2px;
+}
+.candle {
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  font-size: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.flame {
+  font-size: 22px;
+  opacity: 0;
+  transition: opacity var(--dur-med);
+}
+.lit .flame {
+  opacity: 1;
+  animation: hq-pulse 0.6s ease-in-out infinite;
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  min-height: var(--touch);
+}

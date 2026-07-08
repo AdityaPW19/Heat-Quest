@@ -1,0 +1,50 @@
+.wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.count {
+  font-weight: 800;
+  color: var(--c-text-soft);
+}
+.grid {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-3);
+  padding: 0 var(--sp-4) calc(var(--sp-6) + env(safe-area-inset-bottom));
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-2);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-sm);
+}
+.badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--c-surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  border: 4px solid rgba(255, 255, 255, 0.7);
+}
+.got .badge {
+  animation: hq-pop-in var(--dur-med) var(--ease);
+}
+.empty {
+  opacity: 0.6;
+}
+.name {
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.1;
+}

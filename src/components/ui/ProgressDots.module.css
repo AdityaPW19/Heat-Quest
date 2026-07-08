@@ -1,0 +1,19 @@
+.dots {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: center;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: rgba(120, 90, 40, 0.2);
+  transition: all var(--dur-med) var(--ease);
+}
+.active {
+  background: var(--c-heat-2);
+  width: 26px;
+}
+.done {
+  background: var(--c-success);
+}

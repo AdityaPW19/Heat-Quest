@@ -1,0 +1,99 @@
+.scene {
+  flex: 1;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, #eaf6fb, #d7edf9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: var(--sp-5) var(--sp-4);
+  position: relative;
+}
+.pivot {
+  font-size: 26px;
+  margin-bottom: -14px;
+  z-index: 2;
+}
+.beam {
+  width: 82%;
+  height: 12px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, #b98a5c, #8a5a3b);
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  transition: transform var(--dur-slow) var(--ease);
+  box-shadow: var(--shadow-sm);
+}
+.cupCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+  top: 8px;
+}
+.left {
+  left: 6%;
+}
+.right {
+  right: 6%;
+}
+.string {
+  width: 2px;
+  height: 40px;
+  background: #8a5a3b;
+}
+.cup {
+  font-size: 46px;
+  transform: rotate(180deg);
+}
+.candleRow {
+  display: flex;
+  gap: 20%;
+  margin-top: auto;
+  width: 82%;
+  justify-content: space-between;
+}
+.candleSlot {
+  flex: 1;
+  min-height: 90px;
+  border-radius: var(--r-md);
+  border: 2px dashed rgba(138, 90, 59, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--sp-2);
+  position: relative;
+  background: rgba(255, 255, 255, 0.3);
+}
+.candleSlot:disabled {
+  border-color: transparent;
+}
+.ghostCandle {
+  font-size: 34px;
+  opacity: 0.7;
+  animation: hq-glow 1.6s ease-in-out infinite;
+}
+.litCandle {
+  font-size: 30px;
+}
+.arrows {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 20px;
+}
+.arrows span {
+  animation: hq-rise-fade 1.1s ease-out infinite;
+}
+.arrows span:nth-child(2) {
+  animation-delay: 0.5s;
+}
+.finishBar {
+  position: absolute;
+  bottom: var(--sp-4);
+  animation: hq-pop-in var(--dur-med) var(--ease);
+}
