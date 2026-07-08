@@ -55,17 +55,6 @@ export function SettingsScreen() {
           value={settings.reducedMotion}
           onChange={(v) => updateSettings({ reducedMotion: v })}
         />
-        <Toggle
-          label="🎨 High contrast"
-          value={settings.highContrast}
-          onChange={(v) => updateSettings({ highContrast: v })}
-        />
-        <Toggle
-          label="🔠 Large text"
-          value={settings.textSize === "large"}
-          onChange={(v) => updateSettings({ textSize: v ? "large" : "normal" })}
-        />
-
         <div className={styles.reset}>
           {!confirmReset ? (
             <Button variant="ghost" full onClick={() => setConfirmReset(true)}>

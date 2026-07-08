@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Button } from "../components/ui/Button";
 import { useUiStore } from "../store/useUiStore";
 import { usePlayerStore } from "../store/usePlayerStore";
-import { Onboarding } from "./Onboarding";
 import { OpeningSequence } from "./OpeningSequence";
 import topSunClouds from "../assets/images/top-sun-clouds.png";
 import titleBillboard from "../assets/images/title-billboard.png";
@@ -17,11 +16,9 @@ export function HomeScreen() {
   const goToStickerBook = useUiStore((s) => s.goToStickerBook);
   const goToSettings = useUiStore((s) => s.goToSettings);
   const goToCredits = useUiStore((s) => s.goToCredits);
-  const hasSeenOnboarding = usePlayerStore((s) => s.hasSeenOnboarding);
   const completed = usePlayerStore((s) => s.completedLevelIds.length);
 
   const [showOpening, setShowOpening] = useState(!openingHasPlayed);
-  const [showOnboarding, setShowOnboarding] = useState(!hasSeenOnboarding);
 
   if (showOpening) {
     return (
@@ -32,10 +29,6 @@ export function HomeScreen() {
         }}
       />
     );
-  }
-
-  if (showOnboarding) {
-    return <Onboarding onDone={() => setShowOnboarding(false)} />;
   }
 
   return (

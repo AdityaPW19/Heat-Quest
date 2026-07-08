@@ -1,6 +1,22 @@
 @import "./tokens.css";
 @import "./animations.css";
 
+@font-face {
+  font-family: "Mochibop";
+  src: url("../assets/mochibop/Mochibop.ttf") format("truetype");
+  font-weight: 100 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mochibop";
+  src: url("../assets/mochibop/MochibopBold.ttf") format("truetype");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
@@ -14,8 +30,7 @@ body,
 }
 
 body {
-  font-family: "Baloo 2", "Nunito", "Segoe UI", system-ui, -apple-system,
-    sans-serif;
+  font-family: "Mochibop", "Baloo 2", "Nunito", system-ui, sans-serif;
   color: var(--c-text);
   background: var(--c-bg);
   overscroll-behavior: none;

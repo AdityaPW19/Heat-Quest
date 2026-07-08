@@ -7,8 +7,6 @@ export type PlayerSettings = {
   soundEnabled: boolean;
   musicEnabled: boolean;
   reducedMotion: boolean;
-  highContrast: boolean;
-  textSize: "normal" | "large";
 };
 
 type PlayerState = {
@@ -36,8 +34,6 @@ const defaultSettings: PlayerSettings = {
   soundEnabled: true,
   musicEnabled: true,
   reducedMotion: false,
-  highContrast: false,
-  textSize: "normal",
 };
 
 export const usePlayerStore = create<PlayerState>()(

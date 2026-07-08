@@ -3,6 +3,7 @@ import { stickers } from "../data/stickers";
 import { usePlayerStore } from "../store/usePlayerStore";
 import { useUiStore } from "../store/useUiStore";
 import { ScreenHeader } from "../components/ui/ScreenHeader";
+import natureLibrary from "../assets/images/nature-library.png";
 import styles from "./StickerBookScreen.module.css";
 
 export function StickerBookScreen() {
@@ -13,7 +14,7 @@ export function StickerBookScreen() {
   const count = owned.length;
 
   return (
-    <div className={styles.wrap}>
+    <div className={styles.wrap} style={{ backgroundImage: `url(${natureLibrary})` }}>
       <ScreenHeader
         title="Nature Lab Passport"
         onBack={goHome}

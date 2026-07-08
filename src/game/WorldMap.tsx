@@ -5,6 +5,7 @@ import { usePlayerStore } from "../store/usePlayerStore";
 import { useUiStore } from "../store/useUiStore";
 import { ScreenHeader } from "../components/ui/ScreenHeader";
 import type { LevelConfig } from "./gameTypes";
+import natureBg from "../assets/images/nature-background.jpg";
 import styles from "./WorldMap.module.css";
 
 function LevelNode({ level }: { level: LevelConfig }) {
@@ -40,7 +41,7 @@ export function WorldMap() {
   const completedCount = usePlayerStore((s) => s.completedLevelIds.length);
 
   return (
-    <div className={styles.map}>
+    <div className={styles.map} style={{ backgroundImage: `url(${natureBg})` }}>
       <ScreenHeader title="Nature Trail" onBack={goHome} />
       <div className={styles.scroll}>
         {zoneOrder.map((zoneId) => {
