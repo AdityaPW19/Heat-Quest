@@ -79,7 +79,11 @@ export function LevelFrame({
         )}
       </header>
 
-      <PromptBubble text={prompt} speaker={speaker} />
+      <PromptBubble
+        text={engine.feedback ? engine.feedback.message : prompt}
+        speaker={speaker}
+        feedbackType={engine.feedback?.type ?? null}
+      />
 
       <div className={styles.scene}>{children}</div>
 

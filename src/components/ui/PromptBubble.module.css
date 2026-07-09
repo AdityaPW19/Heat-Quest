@@ -43,6 +43,34 @@
   font-weight: 700;
   color: var(--c-text);
   padding-left: var(--sp-3);
+  animation: textFadeIn 250ms ease both;
+}
+
+/* ── Bubble tints by feedback type ───────────────────────────── */
+.wrap[data-feedback="retry"] {
+  background: #fff0f0;
+  border-color: #e57373;
+  box-shadow: 0 4px 0 #c62828;
+}
+.wrap[data-feedback="success"] {
+  background: #f0fff4;
+  border-color: #4caf50;
+  box-shadow: 0 4px 0 #2e7d32;
+}
+.wrap[data-feedback="discovery"] {
+  background: #fffbea;
+  border-color: #f5b820;
+  box-shadow: 0 4px 0 #c87820;
+}
+.wrap[data-feedback="hint"] {
+  background: #f3f0ff;
+  border-color: #8a7bd8;
+  box-shadow: 0 4px 0 #5a4bb0;
+}
+
+@keyframes textFadeIn {
+  0%   { opacity: 0; transform: translateY(4px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
 /* ── Pop-in from below ──────────────────────────────────────── */

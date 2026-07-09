@@ -38,6 +38,7 @@ export function useLevelEngine(
       haptic(type === "discovery" ? [10, 40, 10] : 12);
     } else if (type === "retry") {
       playSound("retry");
+      haptic(20);
     }
   }, []);
 

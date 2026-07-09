@@ -59,9 +59,8 @@ export function WarmWelcomeLevel({ level, onComplete }: LevelComponentProps) {
   });
 
   const [correct, setCorrect]     = useState<Set<string>>(new Set());
-  const [wrong, setWrong]         = useState<Set<string>>(new Set());
-  const [wrongMsg, setWrongMsg]   = useState<string | null>(null);
-  const [shake, setShake]         = useState<string | null>(null);
+  const [wrong, setWrong]   = useState<Set<string>>(new Set());
+  const [shake, setShake]   = useState<string | null>(null);
   const [sparkAt, setSparkAt]     = useState<{ id: string; key: number } | null>(null);
   const [_mistakeCount, setMistakeCount] = useState(0);
 
@@ -86,7 +85,6 @@ export function WarmWelcomeLevel({ level, onComplete }: LevelComponentProps) {
       playSound("retry");
       setShake(item.id);
       setWrong((prev) => new Set(prev).add(item.id));
-      setWrongMsg(item.wrongMsg ?? "That one doesn't give heat!");
       setMistakeCount((c) => c + 1);
       engine.say("retry", item.wrongMsg ?? "That one doesn't give heat!");
       setTimeout(() => setShake(null), 600);
@@ -96,8 +94,8 @@ export function WarmWelcomeLevel({ level, onComplete }: LevelComponentProps) {
   const retry = () => {
     setCorrect(new Set());
     setWrong(new Set());
-    setWrongMsg(null);
     setMistakeCount(0);
+    engine.dismissFeedback();
     engine.say("hint", "Give it another shot — tap only the things that make heat!");
   };
 
@@ -154,12 +152,6 @@ export function WarmWelcomeLevel({ level, onComplete }: LevelComponentProps) {
           );
         })}
 
-        {/* Wrong tap feedback banner — stays inside scene at the top */}
-        {wrongMsg && !allFound && (
-          <div className={styles.wrongBanner}>
-            <span>❌ {wrongMsg}</span>
-          </div>
-        )}
       </div>
     </LevelFrame>
   );
