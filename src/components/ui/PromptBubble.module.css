@@ -1,20 +1,52 @@
 .wrap {
   display: flex;
   align-items: center;
-  gap: var(--sp-3);
   background: var(--c-surface);
   border-radius: var(--r-lg);
-  padding: var(--sp-3) var(--sp-4);
-  box-shadow: var(--shadow-sm);
+  border: 2.5px solid #a07850;
+  box-shadow: 0 4px 0 #6b4820;
   margin: 0 var(--sp-4);
+  padding: var(--sp-3) var(--sp-4) var(--sp-3) 0;
+  position: relative;
+  /* allow avatar to overflow above */
+  overflow: visible;
 }
-.face {
-  font-size: 30px;
+
+/* ── Avatar slot ─────────────────────────────────────────────── */
+.avatarSlot {
   flex-shrink: 0;
-  animation: hq-bob 2.4s ease-in-out infinite;
+  width: 72px;
+  height: 72px;
+  position: relative;
+  margin-left: var(--sp-2);
+  /* clip-path: allow top to spill out, clip anything below the slot (hides bottom PNG padding) */
+  clip-path: inset(-200px -20px -15px -20px);
+  
 }
+
+.avatar {
+  position: absolute;
+  top: -30px;           /* start above the bubble so head pops out */
+  left: 50%;
+  transform: translateX(-50%);
+  height: 160%;         /* tall enough that bottom whitespace goes below bubble edge */
+  width: auto;
+  object-fit: cover;
+  object-position: top center; /* anchor to head, clip the feet/bottom padding */
+  animation: charPopIn 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  border-bottom-left-radius: 40px;
+}
+
 .text {
+  flex: 1;
   font-size: var(--fs-md);
   font-weight: 700;
   color: var(--c-text);
+  padding-left: var(--sp-3);
+}
+
+/* ── Pop-in from below ──────────────────────────────────────── */
+@keyframes charPopIn {
+  0%   { transform: translateX(-50%) translateY(40%); opacity: 0; }
+  100% { transform: translateX(-50%) translateY(0);   opacity: 1; }
 }

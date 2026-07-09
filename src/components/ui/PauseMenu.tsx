@@ -1,5 +1,6 @@
 import { useUiStore } from "../../store/useUiStore";
 import { Button } from "./Button";
+import menuBg from "../../assets/ui/menu-bg.svg";
 import styles from "./PauseMenu.module.css";
 
 export function PauseMenu() {
@@ -11,24 +12,26 @@ export function PauseMenu() {
 
   return (
     <div className={styles.overlay} role="dialog" aria-label="Paused">
-      <div className={styles.card}>
+      <div className={styles.card} style={{ backgroundImage: `url(${menuBg})` }}>
         <h2 className={styles.title}>Paused</h2>
-        <Button full onClick={() => setPaused(false)}>
-          ▶ Resume
-        </Button>
-        <Button
-          full
-          variant="secondary"
-          onClick={() => activeLevelId && startLevel(activeLevelId)}
-        >
-          🔁 Restart Level
-        </Button>
-        <Button full variant="secondary" onClick={goToMap}>
-          🗺️ Nature Trail
-        </Button>
-        <Button full variant="ghost" onClick={goHome}>
-          🏠 Home
-        </Button>
+        <div className={styles.buttons}>
+          <Button full onClick={() => setPaused(false)}>
+            ▶ Resume
+          </Button>
+          <Button
+            full
+            variant="secondary"
+            onClick={() => activeLevelId && startLevel(activeLevelId)}
+          >
+            🔁 Restart Level
+          </Button>
+          <Button full variant="secondary" onClick={goToMap}>
+            🗺️ Nature Trail
+          </Button>
+          <Button full variant="secondary" onClick={goHome}>
+            🏠 Home
+          </Button>
+        </div>
       </div>
     </div>
   );

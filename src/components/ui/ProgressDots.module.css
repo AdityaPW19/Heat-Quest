@@ -7,13 +7,14 @@
   width: 10px;
   height: 10px;
   border-radius: var(--r-pill);
-  background: rgba(120, 90, 40, 0.2);
+  background: rgba(255, 255, 255, 0.35);
   transition: all var(--dur-med) var(--ease);
 }
 .active {
-  background: var(--c-heat-2);
+  background: #fff;
   width: 26px;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
 }
 .done {
-  background: var(--c-success);
+  background: rgba(255, 255, 255, 0.75);
 }

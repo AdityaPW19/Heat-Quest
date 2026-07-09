@@ -10,16 +10,28 @@
   padding: var(--sp-5);
 }
 .card {
-  background: var(--c-bg);
+  background-color: transparent;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
   border-radius: var(--r-lg);
-  padding: var(--sp-5);
+  /* top/bottom padding maps content into the paper scroll area of the SVG */
+  padding: 52px 68px 80px;
   width: 100%;
-  max-width: 320px;
+  max-width: 350px;
+  min-height: 420px;
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
   box-shadow: var(--shadow-lg);
   animation: hq-pop-in var(--dur-med) var(--ease);
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  width: 264px;
+  align-self: center;
 }
 .title {
   text-align: center;

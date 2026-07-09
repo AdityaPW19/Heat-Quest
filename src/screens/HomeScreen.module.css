@@ -145,3 +145,24 @@
   font-size: var(--fs-sm);
   text-decoration: underline;
 }
+
+/* ── Tablet / wider (stage becomes 520 px wide, up from ~430 px mobile)
+   The kids image grows proportionally taller and its top edge rises too
+   high. Cap the height and crop from the top so the table stays visible. ── */
+@media (min-width: 558px) {
+  .kids {
+    /* max-height: 55%; */
+    object-fit: cover;
+    object-position: center bottom;
+    bottom: -30%;
+  }
+}
+
+@media (min-width: 491px) {
+  .kids {
+    /* max-height: 55%; */
+    object-fit: cover;
+    object-position: center bottom;
+    bottom: -30%;
+  }
+}
