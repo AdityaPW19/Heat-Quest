@@ -20,55 +20,64 @@
 .grid {
   flex: 1;
   overflow-y: auto;
+  /* explicit square rows: each row = one column track wide */
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--sp-3);
+  /* auto rows driven by aspect-ratio on cells, not by container height */
+  align-content: start;
+  gap: var(--sp-4);
   padding: var(--sp-3) var(--sp-4) calc(var(--sp-6) + env(safe-area-inset-bottom));
+}
+
+/* ── Shared cell base ──────────────────────────────────────────── */
+/* Both card types must be identical in sizing so the grid stays even.
+   NO position:relative here — keeps both in the same paint layer
+   so DOM order (not CSS position) governs what paints on top. */
+.cardOwned,
+.cardLocked {
+  /* prevent the cell from blowing past its 1fr column */
+  min-width: 0;
+  /* square cells driven by column width */
+  aspect-ratio: 1 / 1;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  /* grid/flex items: use grid internally so the single child fills the cell */
+  display: grid;
+  place-items: center;
 }
 
 /* ── Owned sticker card ────────────────────────────────────────── */
 .cardOwned {
-  aspect-ratio: 1 / 1;
-  border-radius: var(--r-lg);
   border: 3px solid #a07850;
-  box-shadow: 0 5px 0 #6b4820;
+  box-shadow: 0 3px 8px rgba(107, 72, 32, 0.45);
   background: #fff9e0;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   cursor: pointer;
   transition: transform 80ms ease;
-  padding: 0;
 }
 .cardOwned:active {
-  transform: scale(0.92) translateY(4px);
+  transform: scale(0.92);
   box-shadow: none;
 }
 
+/* Image fills the cell using the grid's own dimensions — no absolute
+   positioning needed, so it never contributes to the cell's size. */
 .stickerImg {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  border-radius: calc(var(--r-lg) - 3px);
 }
 .fallbackEmoji {
-  font-size: 48px;
+  font-size: 40px;
 }
 
 /* ── Locked sticker card ───────────────────────────────────────── */
 .cardLocked {
-  aspect-ratio: 1 / 1;
-  border-radius: var(--r-lg);
   border: 3px dashed rgba(100, 70, 40, 0.45);
   background: rgba(255, 255, 255, 0.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 .lockIcon {
-  font-size: 28px;
+  font-size: 26px;
   opacity: 0.5;
 }
 

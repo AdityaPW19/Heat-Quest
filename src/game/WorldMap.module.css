@@ -1,3 +1,25 @@
+/* ─── Opening keyframes ──────────────────────────────────────────── */
+
+@keyframes mapReveal {
+  from { opacity: 0; transform: scale(1.08); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes headerSlideDown {
+  from { opacity: 0; transform: translateY(-110%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scrollSweepUp {
+  from { opacity: 0; transform: translateY(48px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pathDraw {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0% 0); }
+}
+
 /* ── Outer container ──────────────────────────────────────────────── */
 .map {
   height: 100%;
@@ -6,12 +28,16 @@
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
+  /* 1. Background photo zooms gently into place */
+  animation: mapReveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Header: no backdrop, just transparent */
 .map > header {
   background: transparent;
   border-bottom: none;
+  /* 2. Header drops in from above */
+  animation: headerSlideDown 480ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
 }
 
 /* ── Scrollable trail area ────────────────────────────────────────── */
@@ -19,6 +45,8 @@
   flex: 1;
   overflow-y: auto;
   padding: var(--sp-4) var(--sp-4) calc(var(--sp-7) + env(safe-area-inset-bottom));
+  /* 3. Trail content sweeps up from below */
+  animation: scrollSweepUp 560ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
 }
 
 /* ── The trail — vertical path, nodes left & right ───────────────── */
@@ -30,7 +58,7 @@
   gap: var(--sp-4);
 }
 
-/* Dashed path line down the centre */
+/* Dashed path line down the centre — draws downward after content appears */
 .trail::before {
   content: "";
   position: absolute;
@@ -42,6 +70,7 @@
   border-left: 4px dashed rgba(255, 255, 255, 0.45);
   z-index: 0;
   pointer-events: none;
+  animation: pathDraw 900ms cubic-bezier(0.22, 1, 0.36, 1) 600ms both;
 }
 
 /* ── Zone chapter banners ─────────────────────────────────────────── */
